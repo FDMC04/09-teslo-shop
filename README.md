@@ -21,3 +21,5 @@ Comienzo de aplicacion:
 8. Se creo la carpeta de assets/fonts/monserrat/Montserrat-Medium.ttf dentro de la carpeta public
 
 9. Se implemento la fuente en el archvio style.css y se utiliza en la clase de los objetos de la siguiente forma `font-display`
+
+10. Se creo una animacion en el archivo style.css y se llama de la siguiente forma `animate-wiggle`
