@@ -23,3 +23,15 @@ Comienzo de aplicacion:
 9. Se implemento la fuente en el archvio style.css y se utiliza en la clase de los objetos de la siguiente forma `font-display`
 
 10. Se creo una animacion en el archivo style.css y se llama de la siguiente forma `animate-wiggle`
+
+11. Descargue el backend que se utilizara en esta api de este link `https://github.com/Klerith/nest-teslo-shop/tree/complete-backend-paginated`
+
+12. Abri el proyecto descargado, ejecute en la terminal el comando `npm install`, copie el archivo env.template, pegue la copia y le cambie el nombre a env.
+
+13. Despues de lo anterior ejecutar el comando `docker-compose up -d` para crear un contenedor en Docker, esto subira la base de datos que utilizaremos en el backend
+
+14. Levantar el backend con el comando `npm run start:dev`
+
+15. Abrir Postman y enviar una consultar http Get `localhost:3000/api/seed` para revisar que la base de datos este cargada
+
+16. Para abrir el backend solo tendremos que entrar al siguiente link `localhost:3000/api/`
