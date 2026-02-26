@@ -2,58 +2,22 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
 
-## Development server
+Comienzo de aplicacion:
 
-To start a local development server, run:
+1. Se genero angular con el `ng new teslo-shop`
 
-```bash
-ng serve
-```
+2. se realizo la instalacion de Tailwind para Angular `https://tailwindcss.com/docs/installation/framework-guides/angular`
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. Se realizo la instalcion de daisyUi para Angular `https://daisyui.com/docs/install/angular/`
 
-## Code scaffolding
+4. Primero hice las rutas de store-front
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+5. Cargue las rutas de store-front como un componente hijo dentro de las rutas de app-routes
 
-```bash
-ng generate component component-name
-```
+6. Creacion de la estructura del proyecto
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+7. Se agrego la fuente Montserrat de fonts.google `https://fonts.google.com/selection?query=Monserrat+`
 
-```bash
-ng generate --help
-```
+8. Se creo la carpeta de assets/fonts/monserrat/Montserrat-Medium.ttf dentro de la carpeta public
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+9. Se implemento la fuente en el archvio style.css y se utiliza en la clase de los objetos de la siguiente forma `font-display`

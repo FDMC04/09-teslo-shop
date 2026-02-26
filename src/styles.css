@@ -1,5 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+@font-face {
+  font-family: "Montserrat";
+  src: url("/assets/fonts/monserrat/Montserrat-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@theme {
+  --font-display: "Montserrat", sans-serif;
+}
 @plugin "daisyui" {
   themes: night --default
 }
