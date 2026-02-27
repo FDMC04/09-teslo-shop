@@ -32,4 +32,27 @@ export class ProductsService {
     )
   };
 
+  // getProducts(options: Options): Observable<Product[]> {
+  //   const { limit = 9, offset = 0, gender = ''} = options;
+    
+
+  //   return this.http.get<ProductsResponse>(`${baseUrl}/products`, {
+  //     params: {
+  //       limit,
+  //       offset,
+  //       gender,
+  //     }
+  //   }).pipe(
+  //     map(resp => resp.products),
+  //     tap(products => console.log({products})),
+  //     // tap(products => this.getImageProducts(products.images))
+  //   )
+  // };
+
+  // getImageProducts(name: string) {
+  //   const url = `${baseUrl}/file/product/${name}`;
+
+  //   return this.http.get(url);
+  // }
+
 }

@@ -1,14 +1,16 @@
+<!-- @for (product of products(); track product.id) {
+} -->
 <div class="card bg-base-100 shadow-sm animate-wiggle">
   <figure>
     <img
-      src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-      alt="Shoes" />
+      [src]="imageUrl()"
+      [alt]="products().title" />
   </figure>
   <div class="card-body">
-    <h2 class="card-title">Card Title</h2>
-    <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
+    <h2 class="card-title font-display text-accent text-xl">{{products().title}}</h2>
+    <p>{{products().description | slice: 0:70}}...</p>
     <div class="card-actions justify-end">
-      <a class="link link-accent" [routerLink]="['/product','t-shirt']">Ver Producto</a>
+      <a class="link link-accent" [routerLink]="['/product',products().slug]">Ver Producto</a>
     </div>
   </div>
 </div>
