@@ -1,1 +1,24 @@
-<p>gender-page works!</p>,
+<h1 class="text-3xl font-bold font-display">Todos los productos | Genero: {{gender()}}</h1>
+<h2 class="text-xl mb-5">Para todos los gustos</h2>
+
+
+<!-- product-card -->
+@if (productGenderResource.isLoading()) {
+  
+  <div class="flex justify-center items-center h-screen">
+    <span class="loading loading-spinner loading-lg"></span>
+  </div>
+}@else{
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-2 gap-3">
+    
+    @for (product of productGenderResource.value()?.products; track $index){
+      <product-card [products]="product" />
+    }
+    @empty {
+      <p>No hay productos</p>
+    }
+  </div>
+}
+  <!-- <div>{{productGenderResource.value()?.products}}</div> -->
+
+<!-- src/app/store-front/pages/home-page/home-page.html -->
