@@ -35,7 +35,7 @@ export class LoginPage {
     // console.log({email, password});
     this.authService.login(email!, password!).subscribe((isAuthenticated) => {
       if(isAuthenticated) {
-        this.router.navigateByUrl('/')
+        // this.router.navigateByUrl('/')
       }
     });
   }
