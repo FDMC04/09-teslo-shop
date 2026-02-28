@@ -19,6 +19,7 @@ export class LoginPage {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
+  router: any;
 
   onSubmit() {
     if(this.loginForm.invalid) {
@@ -32,8 +33,12 @@ export class LoginPage {
     const {email = '', password = ''} = this.loginForm.value;
 
     // console.log({email, password});
-    this.authService.login(email!, password!).subscribe(resp => {
-      console.log(resp);
+    this.authService.login(email!, password!).subscribe((isAuthenticated) => {
+      if(isAuthenticated) {
+        this.router.navigateByUrl('/')
+      }
     });
   }
+
+  // Check authenticated
 }
