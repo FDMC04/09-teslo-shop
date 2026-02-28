@@ -1,8 +1,13 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { User } from '../interfaces/user.interface';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
+
+import { AuthResponse } from '../interfaces/auth-response.interface';
+import { User } from '../interfaces/user.interface';
+import { tap } from 'rxjs';
 
 type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
+const baseUrl = environment.baseUrl;
 
 @Injectable({providedIn: 'root'})
 export class AuthService {
@@ -26,6 +31,22 @@ export class AuthService {
 
 
   user = computed(() => this._user());
-  token = computed(() => this._token());
+  token = computed(this._token);
+
+
+  login(email: string, password: string) {
+    return this.http.post<AuthResponse>(`${baseUrl}/auth/login`,{
+      email: email,
+      password: password,
+    }).pipe(
+      tap(resp => {
+        this._user.set(resp.user);
+        this._authStatus.set('authenticated');
+        this._token.set(resp.token);
+
+        localStorage.setItem('token', resp.token);
+      })
+    )
+  }
 
 }
