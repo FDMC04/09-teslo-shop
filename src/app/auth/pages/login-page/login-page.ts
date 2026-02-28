@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -12,6 +12,7 @@ export class LoginPage {
   fb = inject(FormBuilder);
   hasError = signal(false);
   isPosting = signal(false);
+  router = inject(Router);
 
   authService = inject(AuthService);
 
@@ -19,7 +20,6 @@ export class LoginPage {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
-  router: any;
 
   onSubmit() {
     if(this.loginForm.invalid) {
@@ -35,7 +35,7 @@ export class LoginPage {
     // console.log({email, password});
     this.authService.login(email!, password!).subscribe((isAuthenticated) => {
       if(isAuthenticated) {
-        // this.router.navigateByUrl('/')
+        this.router.navigateByUrl('/')
       }
     });
   }
