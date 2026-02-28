@@ -6,6 +6,7 @@ import { AuthResponse } from '../interfaces/auth-response.interface';
 import { User } from '../interfaces/user.interface';
 import { catchError, map, Observable, of, tap } from 'rxjs';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { IsAdminGuard } from '../guards/is-admin.guard';
 
 type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
 const baseUrl = environment.baseUrl;
@@ -16,6 +17,8 @@ export class AuthService {
   private _authStatus = signal<AuthStatus>('checking');
   private _user = signal<User|null>(null);
   private _token = signal<string|null>(localStorage.getItem('token'));
+
+  private loginCache = new Map<string, boolean>();
 
 
   private http = inject(HttpClient);
@@ -37,6 +40,7 @@ export class AuthService {
 
   user = computed(() => this._user());
   token = computed(this._token);
+  isAdmin = computed(() => this._user()?.roles.includes('admin') ?? false)
 
 
   // login(email: string, password: string): Observable<boolean> {
@@ -73,6 +77,10 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<boolean> {
+
+    const params = `${email}`;
+    if(this.loginCache.has(params)) return of(this.loginCache.get(params)!);
+
     return this.http.post<AuthResponse>(`${baseUrl}/auth/login`,{
       email: email,
       password: password,
