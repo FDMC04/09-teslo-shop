@@ -19,6 +19,8 @@
     }
   </div>
 }
-  <!-- <div>{{productGenderResource.value()?.products}}</div> -->
 
-<!-- src/app/store-front/pages/home-page/home-page.html -->
+<app-pagination
+  [pages]="productGenderResource.value()?.pages ?? 0"
+  [currentPage]="paginationService.currentPage()"
+/>
