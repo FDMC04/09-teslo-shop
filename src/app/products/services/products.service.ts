@@ -19,12 +19,13 @@ export class ProductsService {
 
   private productsCache = new Map<string, ProductsResponse>();
 
+  private productCache =  new Map<string, Product>();
+
   getProducts(options: Options): Observable<ProductsResponse> {
     const { limit = 9, offset = 0, gender = ''} = options;
 
     const key = `${limit}-${offset}-${gender}`; //9-0-''
     if(this.productsCache.has(key)) return of(this.productsCache.get(key)!);
-
 
     return this.http.get<ProductsResponse>(`${baseUrl}/products`, {
       params: {
@@ -62,7 +63,12 @@ export class ProductsService {
   // }
 
   getProductByIdSlug(idSlug: string): Observable<Product>{
-    return this.http.get<Product>(`${baseUrl}/products/${idSlug}`);
+    const key = `${idSlug}`;
+    if(this.productCache.has(key)) return of(this.productCache.get(key)!);
+
+    return this.http.get<Product>(`${baseUrl}/products/${idSlug}`).pipe(
+      tap(resp => this.productCache.set(key, resp))
+    );
   }
 
 }
