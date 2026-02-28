@@ -4,13 +4,15 @@
   </div>
 }
 
-@if(productResource.hasValue()){
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-    <p><product-carousel [images]="productResource.value()?.images ?? []" /></p>
-    <div class="">
-      <h2 class="text-2xl font-bold font-display" >{{productResource.value()?.title}}</h2>
-      <div class="divider"></div>
-      <p>{{productResource.value()?.description}}</p>
+@if(productResource.hasValue(); as product){
+  @if(productResource.value(); as product){
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <p><product-carousel [images]="productResource.value()?.images ?? []" /></p>
+      <div class="">
+        <h2 class="text-2xl font-bold font-display" >{{product.title}}</h2>
+        <div class="divider"></div>
+        <p>{{product.description}}</p>
+      </div>
     </div>
-  </div>
+  }
 }

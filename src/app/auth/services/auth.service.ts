@@ -61,6 +61,17 @@ export class AuthService {
   //   )
   // }
 
+  register(email: string, password: string, fullName: string): Observable<boolean>{
+    return this.http.post<AuthResponse>(`${baseUrl}/auth/register`, {
+      email: email,
+      password: password,
+      fullName: fullName
+    }).pipe(
+      map(resp => this.handleAuthSuccess(resp)),
+      catchError((error: any) => this.handleAuthError(error))
+    )
+  }
+
   login(email: string, password: string): Observable<boolean> {
     return this.http.post<AuthResponse>(`${baseUrl}/auth/login`,{
       email: email,
@@ -94,7 +105,7 @@ export class AuthService {
     this._authStatus.set('not-authenticated');
 
     // TODO Revertir
-    // localStorage.removeItem('token');
+    localStorage.removeItem('token');
   }
 
   private handleAuthSuccess({token, user}: AuthResponse){
