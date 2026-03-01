@@ -82,8 +82,9 @@ export class ProductsService {
   }
 
 
-  updateProduct(productLike: Partial<Product>){
-    console.log('Actualizando Producto')
+  updateProduct(id: string, productLike: Partial<Product>):Observable<Product>{
+    // console.log('Actualizando Producto')
+    return this.http.patch<Product>(`${baseUrl}/products/${id}`, productLike)
   }
 
 }

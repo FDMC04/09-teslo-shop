@@ -66,7 +66,11 @@ export class ProductDetails implements OnInit {
       tags: formValue.tags?.toLowerCase().split(',').map(tag => tag.trim()) ?? [],
     };
 
-    this.productsService.updateProduct(productLike);
+    this.productsService.updateProduct(this.product().id, productLike).subscribe(
+      product => {
+        console.log('Producto Actualizado')
+      }
+    );
 
     // console.log({productLike})
     // console.log(this.productForm.value, {isValid})
