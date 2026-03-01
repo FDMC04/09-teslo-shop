@@ -15,7 +15,7 @@ export interface Product {
   stock:       number;
   sizes:       Size[];
   gender:      Gender;
-  // tags:        Tag[];
+  tags:        Tag[];
   images:      string[];
   user:        User;
 }
@@ -36,13 +36,13 @@ export enum Size {
   Xxl = "XXL",
 }
 
-// export enum Tag {
-//   Hats = "hats",
-//   Hoodie = "hoodie",
-//   Jacket = "jacket",
-//   Shirt = "shirt",
-//   Sweatshirt = "sweatshirt",
-// }
+export enum Tag {
+  Hats = "hats",
+  Hoodie = "hoodie",
+  Jacket = "jacket",
+  Shirt = "shirt",
+  Sweatshirt = "sweatshirt",
+}
 
 
 
