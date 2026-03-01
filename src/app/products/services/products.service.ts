@@ -39,29 +39,6 @@ export class ProductsService {
     )
   };
 
-  // getProducts(options: Options): Observable<Product[]> {
-  //   const { limit = 9, offset = 0, gender = ''} = options;
-
-
-  //   return this.http.get<ProductsResponse>(`${baseUrl}/products`, {
-  //     params: {
-  //       limit,
-  //       offset,
-  //       gender,
-  //     }
-  //   }).pipe(
-  //     map(resp => resp.products),
-  //     tap(products => console.log({products})),
-  //     // tap(products => this.getImageProducts(products.images))
-  //   )
-  // };
-
-  // getImageProducts(name: string) {
-  //   const url = `${baseUrl}/file/product/${name}`;
-
-  //   return this.http.get(url);
-  // }
-
   getProductByIdSlug(idSlug: string): Observable<Product>{
     const key = `${idSlug}`;
     if(this.productCache.has(key)) return of(this.productCache.get(key)!);
@@ -84,7 +61,21 @@ export class ProductsService {
 
   updateProduct(id: string, productLike: Partial<Product>):Observable<Product>{
     // console.log('Actualizando Producto')
-    return this.http.patch<Product>(`${baseUrl}/products/${id}`, productLike)
+    return this.http.patch<Product>(`${baseUrl}/products/${id}`, productLike).pipe(
+      tap((product) => this.updateProductCache(product))
+    )
+  }
+
+  updateProductCache(product: Product){
+    const id = product.id;
+
+    this.productCache.set(id, product);
+
+    this.productsCache.forEach(productResponse => {
+      productResponse.products = productResponse.products.map((currentProduct) => {
+        return currentProduct.id === id ? product : currentProduct
+      })
+    })
   }
 
 }
