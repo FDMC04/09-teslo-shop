@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { Product } from '../../../../products/interfaces/product.interface';
 import { ProductCarousel } from "../../../../products/components/product-carousel/product-carousel";
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -6,6 +6,7 @@ import { FormUtils } from '../../../../utils/form-utils';
 import { FormErrorLabel } from "../../../../shared/components/form-error-label/form-error-label";
 import { ProductsService } from '../../../../products/services/products.service';
 import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'product-details',
@@ -16,6 +17,8 @@ export class ProductDetails implements OnInit {
   product = input.required<Product>();
   productsService = inject(ProductsService);
   router = inject(Router)
+
+  wasSaved = signal(false)
 
   fb = inject(FormBuilder);
 
@@ -54,7 +57,7 @@ export class ProductDetails implements OnInit {
     this.productForm.patchValue({sizes: currentSizes})
   }
 
-  onSubmit() {
+  async onSubmit() {
     const isValid = this.productForm.valid;
     this.productForm.markAllAsTouched();
 
@@ -68,21 +71,20 @@ export class ProductDetails implements OnInit {
     };
 
     if(this.product().id === 'new'){
-      this.productsService.createProduct(productLike).subscribe(
-        product => {
-          console.log('Producto Creado');
-          this.router.navigate(['/admin/products', product.id])
-        }
+      const product = await firstValueFrom(
+        this.productsService.createProduct(productLike)
       );
+
+      this.router.navigate(['/admin/products', product.id]);
     }else{
-      this.productsService.updateProduct(this.product().id, productLike).subscribe(
-        product => {
-          console.log('Producto Actualizado')
-        }
+      await firstValueFrom(
+        this.productsService.updateProduct(this.product().id, productLike)
       );
     }
 
-    // console.log({productLike})
-    // console.log(this.productForm.value, {isValid})
+    this.wasSaved.set(true);
+    setTimeout(() => {
+      this.wasSaved.set(false);
+    }, 3000);
   }
 }

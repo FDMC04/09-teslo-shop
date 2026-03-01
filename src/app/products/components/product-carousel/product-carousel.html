@@ -6,6 +6,10 @@
       <div class="swiper-slide">
         <img class="w-full h-full animate-wiggle" [src]="image | productImage" alt="">
       </div>
+    } @empty {
+      <div class="swiper-slide">
+        <img class="w-full h-full animate-wiggle" [src]="null | productImage" alt="">
+      </div>
     }
   </div>
   <!-- If we need pagination -->

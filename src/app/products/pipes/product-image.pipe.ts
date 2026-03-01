@@ -11,7 +11,7 @@ const baseUrl = environment.baseUrl;
 export class ProductImagePipe implements PipeTransform {
   
   
-  transform(value: string | string[]): string {
+  transform(value: null | string | string[]): string {
     // if(Array.isArray(value)){
     //   return this.http.get(`${baseUrl}/file/product/${value[0]}`);
     // }else if(typeof value === 'string'){
@@ -22,6 +22,11 @@ export class ProductImagePipe implements PipeTransform {
     // Si el arreglo es mayor a 1 se mostrara el primer elemento: array > 1 = primer elemento
     // Si es un string se muestra ese mismo string: string = string
     // Si el value es vacio o algo por estilo se regresa la imagen de sin imagen: placeholder image: ./assets/images/no-images.jpg
+
+
+    if(value === null){
+      return './assets/images/no-image.jpg'
+    }
 
     if(typeof value === 'string'){
       return `${baseUrl}/files/product/${value}`
