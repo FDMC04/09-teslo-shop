@@ -20,6 +20,9 @@ export class ProductDetails implements OnInit {
 
   wasSaved = signal(false)
 
+  imageFileList: FileList|undefined = undefined;
+  tempImages = signal<string[]>([])
+
   fb = inject(FormBuilder);
 
   productForm = this.fb.group({
@@ -86,5 +89,22 @@ export class ProductDetails implements OnInit {
     setTimeout(() => {
       this.wasSaved.set(false);
     }, 3000);
+  }
+
+
+  // Images
+  onFilesChanged(event: Event){
+    const fileList = (event.target as HTMLInputElement).files;
+    // console.log(fileList)
+    // this.tempImages.set([]);
+    this.imageFileList = fileList ?? undefined;
+
+    const imageUrls = Array.from(fileList ?? []).map(
+      (file) => URL.createObjectURL(file)
+    );
+
+    this.tempImages.set(imageUrls);
+
+    // console.log(imageUrls)
   }
 }
