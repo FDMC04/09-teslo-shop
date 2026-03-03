@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Gender, Product, ProductsResponse } from '../interfaces/product.interface';
-import { forkJoin, map, Observable, of, tap } from 'rxjs';
+import { forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { User } from '../../auth/interfaces/user.interface';
 
@@ -77,18 +77,34 @@ export class ProductsService {
   }
 
 
-  updateProduct(id: string, productLike: Partial<Product>):Observable<Product>{
+  updateProduct(id: string, productLike: Partial<Product>, imageFileList?: FileList):Observable<Product>{
     // console.log('Actualizando Producto')
-    return this.http.patch<Product>(`${baseUrl}/products/${id}`, productLike).pipe(
-      tap((product) => this.updateProductCache(product)),
-      tap((product) => this.updateProductsCache(product)),
-    );
+
+    const currentImages = productLike.images ?? [];
+
+    return this.uploadImages(imageFileList).pipe(
+      map(imagesNames => ({...productLike, images: [...currentImages, ...imagesNames]})),
+      switchMap((updateProduct) => this.http.patch<Product>(`${baseUrl}/products/${id}`, updateProduct)),
+      tap((product) => this.updateProductCache(product))
+    )
+    
+    // return this.http.patch<Product>(`${baseUrl}/products/${id}`, productLike).pipe(
+    //   tap((product) => this.updateProductCache(product)),
+    //   tap((product) => this.updateProductsCache(product)),
+    // );
   }
   
-  createProduct(productLike: Partial<Product>): Observable<Product>{
-    return this.http.post<Product>(`${baseUrl}/products`, productLike).pipe(
+  createProduct(productLike: Partial<Product>, imageFileList?: FileList): Observable<Product>{
+    
+    // const currentImages = productLike.images ?? [];
+    return this.uploadImages(imageFileList).pipe(
+      map(imagesNames => ({...productLike, images: imagesNames})),
+      switchMap((createProduct) => this.http.post<Product>(`${baseUrl}/products`, createProduct)),
       tap((product) => this.updateProductCache(product))
-    );
+    )
+    // return this.http.post<Product>(`${baseUrl}/products`, productLike).pipe(
+    //   tap((product) => this.updateProductCache(product))
+    // );
   }
   
   updateProductCache(product: Product){
@@ -108,7 +124,7 @@ export class ProductsService {
   }
 
   // Tome un FileList y lo suba
-  updaloadImages(images?: FileList): Observable<string[]> {
+  uploadImages(images?: FileList): Observable<string[]> {
     if(!images) return of([]);
 
     const uploadObservables = Array.from(images).map(imageFile => this.uploadImage(imageFile))
@@ -123,7 +139,7 @@ export class ProductsService {
 
     formData.append('file', imageFile)
 
-    return this.http.post<{fileName: string}>(`${baseUrl}/files/product}`, formData).pipe(
+    return this.http.post<{fileName: string}>(`${baseUrl}/files/product`, formData).pipe(
       map((resp) => resp.fileName)
     )
   }
