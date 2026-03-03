@@ -9,8 +9,8 @@ const baseUrl = environment.baseUrl;
 })
 
 export class ProductImagePipe implements PipeTransform {
-  
-  
+
+
   transform(value: null | string | string[]): string {
     // if(Array.isArray(value)){
     //   return this.http.get(`${baseUrl}/file/product/${value[0]}`);
@@ -23,6 +23,10 @@ export class ProductImagePipe implements PipeTransform {
     // Si es un string se muestra ese mismo string: string = string
     // Si el value es vacio o algo por estilo se regresa la imagen de sin imagen: placeholder image: ./assets/images/no-images.jpg
 
+
+    if(typeof value === 'string' && value.startsWith('blob:')){
+      return value;
+    }
 
     if(value === null){
       return './assets/images/no-image.jpg'
